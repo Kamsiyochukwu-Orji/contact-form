@@ -1,0 +1,228 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --BODY-BG: hsl(148, 38%, 91%);
+  --FORM-CONTAINER-BG: hsl(0, 0%, 100%);
+  --ERROR-COLOR: hsl(0, 66%, 54%);
+  --MEDIUM-GREEN: hsl(169, 82%, 27%);
+  --MEDIUM-GREY: hsl(186, 15%, 59%);
+  --DARKER-GREY: hsl(187, 24%, 22%);
+}
+
+body {
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+  font-size: 1rem;
+  background-color: var(--BODY-BG);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.white-bg {
+  margin-top: 50px;
+  padding: 20px;
+  background-color: var(--FORM-CONTAINER-BG);
+  border-radius: 5px;
+  position: relative;
+}
+
+.contact-container {
+  margin: 15px 0 20px;
+}
+.contact-container h3 {
+  color: var(--DARKER-GREY);
+  font-weight: 700;
+}
+
+.name-container {
+  display: flex;
+  column-gap: 10px;
+}
+
+.name-container .first-name,
+.name-container .last-name,
+.email-container,
+.query-container,
+.message-container {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+  color: var(--MEDIUM-GREY);
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.general-enquiry,
+.support-request {
+  border: 2px solid var(--MEDIUM-GREY);
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  width: 50%;
+  column-gap: 5px;
+  border-radius: 5px;
+}
+
+.radio-container {
+  display: flex;
+  column-gap: 10px;
+}
+
+.checkbox-class {
+  font-size: 12px;
+  display: flex;
+  column-gap: 10px;
+  margin-bottom: 5px;
+  color: var(--MEDIUM-GREEN);
+}
+
+.button-container button {
+  margin-top: 25px;
+  border: none;
+  width: 100%;
+  padding: 12px;
+  font-size: 12px;
+  border-radius: 5px;
+  background-color: var(--MEDIUM-GREEN);
+  color: var(--BODY-BG);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.asteriks-class {
+  color: var(--MEDIUM-GREEN);
+  font-weight: 700;
+  padding-left: 3px;
+  font-size: 12px;
+}
+
+.name-div {
+  width: 100%;
+  padding: 3px;
+  border-radius: 5px;
+  border: 2px solid var(--MEDIUM-GREY);
+}
+
+.name-div input {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  padding: 3px;
+  border: none;
+}
+
+.email-div {
+  width: 100%;
+  padding: 3px;
+  border-radius: 5px;
+  border: 2px solid var(--MEDIUM-GREY);
+}
+
+.email-div input[type="email"] {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  padding: 3px;
+  border: none;
+}
+
+textarea {
+  height: 80px;
+  width: 100%;
+  border-radius: 5px;
+  padding: 5px;
+  outline: none;
+  border: none;
+}
+
+.textarea-div {
+  height: 100%;
+  border: 2px solid var(--MEDIUM-GREY);
+  border-radius: 5px;
+}
+
+small {
+  color: var(--ERROR-COLOR);
+  font-size: 12px;
+}
+
+.error {
+  border: 2px solid var(--ERROR-COLOR);
+}
+
+.success {
+  background-color: var(--DARKER-GREY);
+  padding: 15px 20px;
+  display: flex;
+  opacity: 0;
+  flex-direction: column;
+  border-radius: 5px;
+  position: absolute;
+  row-gap: 8px;
+  top: 15px;
+}
+
+.success section {
+  display: flex;
+  color: var(--BODY-BG);
+  align-items: center;
+  column-gap: 4px;
+}
+
+.success p {
+  font-size: 12px;
+  color: var(--MEDIUM-GREY);
+}
+.success.active {
+  opacity: 1;
+  pointer-events: all;
+  animation-name: myAnimation;
+  animation-duration: 5s;
+  animation-fill-mode: forwards;
+}
+@keyframes myAnimation {
+  0%,
+  25%,
+  50%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media screen and (max-width: 485px) {
+  .white-bg {
+    width: 230px;
+  }
+  .name-container {
+    flex-direction: column;
+  }
+  .radio-container {
+    flex-direction: column;
+    row-gap: 10px;
+  }
+  .general-enquiry,
+  .support-request {
+    width: 100%;
+  }
+  .textarea-div {
+    height: 180px;
+  }
+  .checkbox-class {
+    column-gap: 12px;
+  }
+  input[type="text"],
+  .email-div input {
+    padding: 8px;
+  }
+}
